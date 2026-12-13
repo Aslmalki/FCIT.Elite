@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج النخبة | لصناعة القادة أصحاب الأثر</title>
+<meta name="description" content="برنامج النخبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز: مرشد شخصي وخطة نمو ومبادرة بأثر. قبول نوعي مشروط، ١٠ طلاب و١٠ طالبات سنويا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== الثيم: غيّر الكلاس في وسم body بين theme-nukhba (هوية البرنامج) و theme-kau (ألوان الجامعة) ===== */
+.theme-nukhba{--primary:#0B6B5D;--accent:#E0A526;--accent-ink:#13212E;--num:#C64B2F;--ink:#13212E;--paper:#F7F4EE;--tint:#F3E2B3;--soft:#E9F1EE;--okbg:#CFE5DF;--warnbg:#F6D9D0;--warn:#C64B2F;--night:#13212E;--seg2:#C64B2F}
+.theme-kau{--primary:#055934;--accent:#86C242;--accent-ink:#055934;--num:#208D44;--ink:#1D2921;--paper:#F0EEE9;--tint:#D3E6BE;--soft:#EFF8F5;--okbg:#A7E0C5;--warnbg:#F5DFC7;--warn:#BC6C25;--night:#0A353E;--seg2:#208D44}
+:root{--muted:#5C6660;--line:#C2CCC6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--paper);font-family:'Alexandria',system-ui,sans-serif;color:var(--ink);direction:rtl;line-height:1.6}
+a{color:var(--primary)}
+button,input,select,textarea{font-family:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:72px 24px 24px}
+h2{margin:0 0 8px;font-size:36px;font-weight:800;color:var(--primary);line-height:1.3}
+.lead{margin:0 0 28px;font-size:18px;line-height:1.7;color:var(--muted)}
+/* hero */
+.hero{position:relative;background:var(--primary);color:var(--paper);min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero .in{position:relative;max-width:1100px;width:100%;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+.kick{font-size:15px;font-weight:500;color:var(--tint);letter-spacing:.02em}
+.prog{font-size:30px;font-weight:800;color:var(--accent);margin:0;line-height:1.2}
+.prog small{display:block;font-size:19px;font-weight:500;color:var(--tint);margin-top:6px}
+.hero h1{margin:0;font-size:68px;line-height:1.25;font-weight:800;max-width:820px}
+.hl{background:var(--accent);color:var(--accent-ink);padding:0 12px}
+.hero p.sub{margin:0;font-size:22px;line-height:1.7;max-width:640px;color:var(--tint)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:18px;padding:16px 28px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:var(--tint);color:var(--paper)}
+.stamp{position:relative;display:inline-block;border:2px solid var(--accent);outline:1px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:6px;color:var(--accent);font-weight:600;font-size:18px;line-height:1.6;padding:10px 20px;transform:rotate(-2deg)}
+.stamp::after{content:"";position:absolute;inset:-2px;border:2px solid var(--accent);animation:sp 2.6s ease-out infinite;pointer-events:none}
+@keyframes sp{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.18,1.5)}}
+.rings{position:absolute;left:12%;top:50%;width:0;height:0;pointer-events:none}
+.rp{position:absolute;width:900px;height:900px;left:-450px;top:-450px;border:2px solid var(--accent);border-radius:50%;opacity:0;animation:rp 6s ease-out infinite}
+.rp:nth-child(2){animation-delay:2s}.rp:nth-child(3){animation-delay:4s}
+@keyframes rp{0%{transform:scale(.05);opacity:.9}100%{transform:scale(1);opacity:0}}
+.pt{position:absolute;width:22px;height:22px;left:-11px;top:-11px;border-radius:50%;background:var(--accent);animation:pt 2.4s ease-in-out infinite}
+@keyframes pt{50%{transform:scale(1.35)}}
+.lines{position:absolute;left:0;bottom:0;width:60%;opacity:.35;pointer-events:none}
+.ln{stroke-dasharray:600;animation:ln 5s ease-out both}
+@keyframes ln{from{stroke-dashoffset:600}}
+/* journey */
+.stages{display:flex;flex-wrap:wrap;gap:14px}
+.stage{flex:1 1 190px;padding:20px;border-radius:8px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.stage.edge{background:var(--primary);color:var(--paper)}
+.stage .n{font-size:40px;font-weight:800;line-height:1;color:var(--num)}
+.stage.edge .n{color:var(--accent)}
+.stage.first{background:var(--accent);color:var(--accent-ink)}
+.stage.first .n{color:var(--accent-ink)}
+.stage h3{margin:0;font-size:22px;font-weight:600}
+.stage p{margin:0;font-size:16px;line-height:1.7}
+/* commitment */
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px}
+.sem{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--primary);margin-bottom:22px}
+.blocks{display:flex;gap:8px;margin-top:8px}.blocks i{flex:1;height:22px;border-radius:4px;background:var(--primary)}
+.track{position:relative;height:36px;background:#E3E8E5;border-radius:6px}
+.fill{height:100%;border-radius:6px;transition:width .25s,background .25s;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-weight:600;font-size:15px;overflow:hidden;white-space:nowrap}
+.tick{position:absolute;top:-8px;bottom:-8px;inset-inline-start:75%;width:0;border-inline-start:3px dashed var(--ink)}
+.scale{position:relative;height:30px;font-size:14px}
+.scale span{position:absolute;top:8px;color:var(--muted)}
+.scale .mid{inset-inline-start:75%;transform:translateX(50%);white-space:nowrap;font-weight:600;color:var(--ink)}
+.row3{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.row3>div{flex:1 1 240px;background:var(--soft);padding:14px 16px;border-radius:6px;line-height:1.7}
+.row3>div.wide{flex:2 1 420px}
+.row3 small{display:block;font-size:14px;line-height:1.8;color:#3B4A41;margin-top:4px}
+input[type=range]{flex:1 1 220px;accent-color:var(--primary);height:32px}
+/* checker */
+.q{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:12px}
+.q span{font-size:18px;line-height:1.6;flex:1 1 320px}
+.yn{display:flex;gap:8px}
+.yn button{font-size:17px;padding:10px 22px;border-radius:6px;min-height:44px;min-width:64px;background:#fff;color:var(--ink);border:2px solid #8D9991;cursor:pointer}
+.yn button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.yn button.off{background:var(--warn);color:#fff;border-color:var(--warn)}
+.res{margin-top:16px;padding:18px 20px;border-radius:8px;background:var(--tint);font-size:18px;font-weight:500;display:flex;gap:14px;align-items:center}
+.res svg{flex:none;display:none}
+.res.ok{background:var(--okbg)}.res.ok svg{display:block}.res.no{background:var(--warnbg)}
+.ck{stroke-dasharray:32;animation:ck .7s ease-out both}
+@keyframes ck{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
+/* details */
+.seats{display:flex;flex-wrap:wrap;gap:24px;align-items:baseline;margin:0 0 20px}
+.seats b{font-size:88px;font-weight:800;line-height:1;color:var(--num)}
+.seats span{font-size:24px;font-weight:600;color:var(--primary)}
+.cards{display:flex;flex-wrap:wrap;gap:16px}
+.cards>div{flex:1 1 320px;background:#fff;border-radius:8px;padding:22px;border:1px solid var(--line)}
+.cards h3{margin:0 0 10px;font-size:22px;color:var(--primary)}
+.cards ul{margin:0;padding-inline-start:20px;line-height:1.9;font-size:17px}
+.cards p{margin:0 0 8px;font-size:17px;line-height:1.8}
+.bar4{display:flex;height:56px;border-radius:8px;overflow:hidden;font-weight:600;color:#fff}
+.bar4 div{flex:1;display:flex;align-items:center;justify-content:center;font-size:15px;text-align:center;padding:0 6px}
+/* apply + form */
+.apply{background:var(--primary);color:var(--paper);margin-top:56px}
+.apply .in{max-width:1100px;margin:0 auto;padding:64px 24px}
+.apply h2{color:var(--paper)}
+.apply .lead{color:var(--tint)}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+.facts li.dl{border:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--paper);font-weight:600;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.facts li.dl b{color:var(--accent)}
+.facts li{flex:1 1 240px;border:1px solid color-mix(in srgb,var(--tint) 45%,transparent);border-radius:8px;padding:12px 16px;color:var(--tint);font-size:16px}
+form{position:relative;background:#fff;color:var(--ink);border-radius:12px;padding:28px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{font-size:24px;font-weight:800;color:var(--primary);padding:0;margin-bottom:6px}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.f label,.f .lab{font-size:16px;font-weight:600}
+.f .opt{font-weight:400;color:var(--muted);font-size:14px}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f input[type=number],.f textarea,.f select{width:100%;font-size:16px;padding:12px 14px;border:2px solid #AEB9B2;border-radius:8px;background:#fff;color:var(--ink)}
+.f input:focus,.f textarea:focus,.f select:focus{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);border-color:var(--primary)}
+.f textarea{min-height:110px;resize:vertical;line-height:1.7}
+.ltr{direction:ltr;text-align:right}
+.cnt{font-size:13px;color:var(--muted);align-self:flex-end}
+.cnt.over{color:var(--warn);font-weight:600}
+.radios{display:flex;gap:12px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;font-weight:500;border:2px solid #AEB9B2;border-radius:8px;padding:10px 18px;cursor:pointer;min-height:44px}
+.radios input{accent-color:var(--primary);width:18px;height:18px}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;line-height:1.7;font-size:16px}
+.chk input{margin-top:6px;width:20px;height:20px;accent-color:var(--primary);flex:none}
+.ach{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px;background:var(--soft)}
+.ach h4{margin:0 0 12px;font-size:18px;color:var(--primary)}
+.ach .tag{font-size:13px;font-weight:500;color:var(--muted)}
+.err{color:var(--warn);font-size:14px;font-weight:600;min-height:0}
+.f.bad input,.f.bad textarea,.f.bad select{border-color:var(--warn)}
+.hp{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.submit{width:100%;font-size:20px;font-weight:800;padding:18px;border-radius:8px;border:0;background:var(--primary);color:#fff;cursor:pointer;min-height:56px}
+.submit[disabled]{opacity:.6;cursor:wait}
+.formmsg{margin-top:14px;padding:14px 16px;border-radius:8px;font-weight:600;display:none}
+.formmsg.show{display:block}.formmsg.bad{background:var(--warnbg)}
+.done{display:none;text-align:center;padding:36px 12px}
+.done.show{display:block}
+.done h3{font-size:30px;color:var(--primary);margin:10px 0}
+.done .ref{display:inline-block;font-size:28px;font-weight:800;letter-spacing:.04em;background:var(--tint);padding:8px 22px;border-radius:8px;margin:10px 0;direction:ltr}
+footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:640px){
+ .hero h1{font-size:42px}.hero p.sub{font-size:19px}h2{font-size:28px}.seats b{font-size:64px}.seats span{font-size:20px}
+ .rings{left:-10%}.wrap{padding-top:56px}form{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rp,.pt,.ln,.stamp::after,.ck{animation:none!important}.rp{opacity:.35;transform:scale(.6)}.rp:nth-child(2){transform:scale(.8)}.rp:nth-child(3){transform:scale(1)}
+ .js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="theme-nukhba">
+
+<!-- ===== الغلاف ===== -->
+<header class="hero">
+ <div class="rings" aria-hidden="true"><div class="rp"></div><div class="rp"></div><div class="rp"></div><div class="pt"></div></div>
+ <svg class="lines" aria-hidden="true" viewBox="0 0 600 300"><path class="ln" d="M20 280 C120 240 160 120 260 130 S400 60 580 20" fill="none" stroke="var(--accent)" stroke-width="2"/><path class="ln" d="M20 290 C140 270 220 200 330 190 S480 120 590 80" fill="none" stroke="var(--tint)" stroke-width="1.5"/></svg>
+ <div class="in">
+  <div class="kick">كلية الحاسبات وتقنية المعلومات · جامعة الملك عبدالعزيز · التقديم للعام ٢٠٢٦/٢٠٢٧</div>
+  <p class="prog">برنامج النخبة<small>لصناعة القادة أصحاب الأثر</small></p>
+  <h1>متعوّد البرامج تعطيك خطة جاهزة؟ <span class="hl">هنا تصنع خطتك أنت</span></h1>
+  <p class="sub">مرشد شخصي، وخطة نمو مبنية عليك، ومبادرة تتركها أثرا بعد أن تتخرج.</p>
+  <div class="btns">
+   <a class="btn pri" href="#journey">كيف يسير البرنامج؟</a>
+   <a class="btn ghost" href="#check">هل تنطبق علي الشروط؟</a>
+  </div>
+  <div class="stamp">قبول نوعي مشروط، فقط ١٠ طلاب و١٠ طالبات سنويا</div>
+ </div>
+</header>
+
+<main>
+<!-- ===== المسار ===== -->
+<section class="wrap" id="journey">
+ <h2>كيف يسير البرنامج بعد القبول</h2>
+ <p class="lead">يبدأ بالقياس وينتهي به: تعرف أين أنت، ثم تتحرك، ثم تقيس ما تغيّر.</p>
+ <div class="stages">
+  <div class="stage first rv"><div class="n">١</div><h3>يقيس</h3><p>تقييم ذاتي عبر إجراء اختبارات ومقاييس عالمية تمكنك من معرفة ذاتك.</p></div>
+  <div class="stage rv"><div class="n">٢</div><h3>يساعد</h3><p>مرشد شخصي تلتقيه شهريا، وخطة نمو مخصصة لك.</p></div>
+  <div class="stage rv"><div class="n">٣</div><h3>ينمّي</h3><p>لقاءات جماعية كل أسبوعين مع الأقران والقيادات.</p></div>
+  <div class="stage rv"><div class="n">٤</div><h3>يبني</h3><p>مبادرتك تنفذها وتطوّرها مع مرشدك خلال العام.</p></div>
+  <div class="stage edge rv"><div class="n">٥</div><h3>يقيس الأثر</h3><p>تقيس أثر مبادرتك، وتستوفي نقاط المشاركة.</p></div>
+ </div>
+</section>
+
+<!-- ===== الالتزام ===== -->
+<section class="wrap">
+ <h2>الالتزام، بوضوح من البداية</h2>
+ <p class="lead">على مدار عام دراسي كامل، بفصليه. الرسم تقريبي لتوضيح الإيقاع.</p>
+ <div class="card">
+  <div class="sem"><span>الفصل الأول</span><span>الفصل الثاني</span></div>
+  <div style="font-size:16px"><b>لقاء فردي شهري</b> مع مرشدك</div>
+  <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div style="font-size:16px;margin:26px 0 12px"><b>لقاء جماعي كل أسبوعين</b> مع الأقران والقيادات. المطلوب حضور <b>٧٥٪</b> على الأقل. حرّك المؤشر وجرّب:</div>
+  <div class="track"><div class="fill" id="attFill" style="width:75%">٧٥٪</div><div class="tick" aria-hidden="true"></div></div>
+  <div class="scale" aria-hidden="true"><span style="inset-inline-start:0">٠٪</span><span class="mid">الحد الأدنى ٧٥٪</span><span style="inset-inline-end:0">١٠٠٪</span></div>
+  <label style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:16px;margin-top:6px"><span>عدد اللقاءات التي حضرتها من ١٦:</span><input type="range" id="att" min="0" max="16" step="1" value="12"><b id="attN" style="min-width:28px">١٢</b></label>
+  <div id="attMsg" style="margin-top:6px;font-size:16px;font-weight:600"></div>
+  <div class="row3">
+   <div>تنفيذ <b>مبادرتك</b> وقياس أثرها</div>
+   <div class="wide">استيفاء <b>ست نقاط مشاركة</b> خلال العام، تختارها مع مرشدك
+    <small>نقطتان: قيادة نشاط (تنظيم فعالية، تقديم محتوى، تمثيل الجامعة، تطوع بمهمة محددة). مجرد الحضور لا يكفي.<br>نقطتان: لقاءات وأنشطة تعلم (حضور ٧٥٪ من اللقاءات الجماعية، والمساهمة في لقاءين).<br>نقطتان: مشاركة حرة تخدم خطتك (مؤتمر، مسابقة، ورشة، دورة، حوار قيادي).</small></div>
+   <div>تتجدد مشاركتك سنويا حتى التخرج دون إعادة تقديم، عند اجتيازك ورغبتك</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== فحص الشروط ===== -->
+<section class="wrap" id="check">
+ <h2>هل تنطبق علي الشروط؟</h2>
+ <p class="lead">فحص سريع للشروط الأساسية. لا يحفظ شيئا، والقرار النهائي للجنة.</p>
+ <div id="qs"></div>
+ <div class="res" id="res" role="status"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--primary)"/><path class="ck" d="M6.5 12.5l4 4 7-8.5" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="resT">أجب عن الأسئلة الخمسة لتعرف.</span></div>
+</section>
+
+<!-- ===== التفاصيل ===== -->
+<section class="wrap">
+ <h2 style="margin-bottom:24px">التفاصيل لمن يحب القراءة</h2>
+ <div class="seats"><b id="seatN">٢٠</b><span>مقعدا في السنة: ١٠ للطلاب و١٠ للطالبات</span></div>
+ <p style="margin:0 0 28px;font-size:18px;line-height:1.9;max-width:820px">يستهدف البرنامج الطلاب والطالبات ممن يتميزون بروح القيادة والمبادرة، أو يمتلكون قدرات ومواهب واعدة، ويدعمهم في تنمية مهاراتهم القيادية وقدرتهم على صنع الأثر، وتحويل أفكارهم إلى مبادرات تخدم مجتمعهم ووطنهم.</p>
+ <div class="cards">
+  <div><h3>ماذا يقدّم البرنامج؟</h3><ul><li>مرشد شخصي من أعضاء هيئة التدريس تلتقيه شهريا، يساعدك في بناء خطة نمو مخصصة لك ويدعمك في إطلاق مبادرتك</li><li>شبكة علاقات مع الأقران وأعضاء هيئة التدريس والقيادات</li><li>شهادة اجتياز، وعضوية شرفية في مجتمع نخبة الكلية بعد التخرج، عند استيفاء الشروط</li></ul></div>
+  <div><h3>شروط القبول</h3><ul><li>طالب أو طالبة مقيد في كلية الحاسبات وتقنية المعلومات</li><li>معدل تراكمي لا يقل عن ٤ من ٥</li><li>إتمام السنة الأولى في التخصص، وبقاء فصلين دراسيين على الأقل قبل التخرج</li><li>ملف إنجازات موثّقة، ولا تكفي شهادات الحضور وحدها</li><li>فكرة مبادرة جديدة ترغب في تنفيذها خلال العام</li><li>الاستعداد للالتزام بمتطلبات البرنامج طوال العام الدراسي</li></ul></div>
+  <div><h3>ملف الإنجازات</h3><p>لكل إنجاز وضّح:</p><ul><li>النشاط وتاريخه</li><li>دورك ومسؤوليتك فيه</li><li>ما حققته أو تعلمته منه</li><li>شاهدا يثبته: شهادة أو خطاب أو رابط أو صور</li></ul></div>
+  <div><h3>مقترح المبادرة</h3><p>لا يُشترط أن تكون الفكرة مكتملة، فستطوّرها مع مرشدك بعد القبول. أجب باختصار عن:</p><ul><li>ما الحاجة أو المشكلة؟ ومن المستفيد؟</li><li>ما الأثر المتوقع؟ وما حدود ما ستنفذه خلال العام؟</li><li>ما الخطوات والموارد؟ وما أول خطوة؟</li></ul></div>
+ </div>
+</section>
+
+<section class="wrap" style="padding-top:56px">
+ <h2>كيف تتم المفاضلة؟</h2>
+ <p class="lead">أربعة معايير متساوية الوزن، وتقيّم الطلبات لجنتان مستقلتان. التقديم لا يضمن القبول.</p>
+ <div class="bar4"><div style="background:var(--primary)">المعدل ٢٥٪</div><div style="background:var(--seg2)">الإنجازات ٢٥٪</div><div style="background:var(--night)">المقابلة ٢٥٪</div><div style="background:#5C6660">المبادرة ٢٥٪</div></div>
+</section>
+
+<!-- ===== التقديم ===== -->
+<section class="apply" id="apply">
+ <div class="in">
+  <h2>الأفعال قبل الكلام، والأثر المستمر أهم شي</h2>
+  <p class="lead" id="applyLead">عبّئ الطلب هنا مباشرة. المدة المتوقعة نحو ١٥ دقيقة.</p>
+  <ul class="facts">
+   <li class="dl">آخر موعد للتقديم: <b data-cfg="deadline"></b></li>
+   <li>سيتم إشعار المتأهلين بموعد المقابلة عبر البريد الجامعي</li>
+   <li id="contactBox"></li>
+  </ul>
+
+  <form id="form" novalidate autocomplete="on">
+   <div class="hp" aria-hidden="true"><label>اترك هذا الحقل فارغا<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+   <fieldset>
+    <legend>١. البيانات الأساسية</legend>
+    <p class="hint">نطلب أقل ما يلزم فقط. باقي بياناتك الأكاديمية تتحقق منها اللجنة من نظام الجامعة للمتأهلين.</p>
+    <div class="grid">
+     <div class="f"><label for="fullName">الاسم الثلاثي بالعربية</label><input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="80"><span class="err"></span></div>
+     <div class="f"><label for="universityId">الرقم الجامعي</label><input class="ltr" type="text" id="universityId" name="universityId" inputmode="numeric" maxlength="10"><span class="err"></span></div>
+     <div class="f"><span class="lab">الجنس</span><div class="radios"><label><input type="radio" name="gender" value="ذكر"> ذكر</label><label><input type="radio" name="gender" value="أنثى"> أنثى</label></div><span class="err"></span></div>
+     <div class="f"><label for="mobile">رقم الجوال</label><input class="ltr" type="tel" id="mobile" name="mobile" inputmode="tel" placeholder="05xxxxxxxx" maxlength="14" autocomplete="tel"><span class="err"></span></div>
+     <div class="f"><label for="email">البريد الجامعي</label><input class="ltr" type="email" id="email" name="email" placeholder="name@stu.kau.edu.sa" autocomplete="email"><span class="err"></span></div>
+     <div class="f"><label for="major">التخصص</label><select id="major" name="major"><option value="">اختر التخصص</option><option>نظم المعلومات</option><option>تقنية المعلومات</option><option>علوم الحاسبات</option><option>أمن المعلومات</option></select><span class="err"></span></div>
+    </div>
+   </fieldset>
+
+   <fieldset>
+    <legend>٢. الأهلية</legend>
+    <p class="hint">المعدل معيار مفاضلة بوزن ٢٥٪، وتتحقق منه اللجنة من السجل الأكاديمي. لا حاجة لرفع أي ملف.</p>
+    <div class="f" style="max-width:320px"><label for="gpa">المعدل التراكمي (من ٥)</label><input class="ltr" type="text" id="gpa" name="gpa" inputmode="decimal" placeholder="4.50"><span class="err"></span></div>
+    <label class="chk"><input type="checkbox" id="e1"><span>أنهيت السنة الأولى في تخصصي.</span></label>
+    <label class="chk"><input type="checkbox" id="e2"><span>يتبقى لي فصلان دراسيان على الأقل قبل التخرج.</span></label>
+    <label class="chk"><input type="checkbox" id="e3"><span>أستطيع الالتزام بمتطلبات البرنامج طوال العام الدراسي.</span></label>
+    <span class="err" id="e-err"></span>
+   </fieldset>
+
+   <fieldset>
+    <legend>٣. ملف الإنجازات</legend>
+    <p class="hint">إنجاز واحد على الأقل، وحتى ثلاثة. لا تكفي شهادات الحضور وحدها. الشاهد اختياري: ضع شواهدك في Google Drive، واجعل الرابط متاحا لأي شخص لديه الرابط، ثم الصقه هنا. إن لم يكن لمبادرتك شاهد فاتركه فارغا وستقيّمه اللجنة.</p>
+    <div id="achs"></div>
+   </fieldset>
+
+   <fieldset>
+    <legend>٤. مقترح المبادرة</legend>
+    <p class="hint">لا يُشترط أن تكون الفكرة مكتملة، فستطوّرها مع مرشدك بعد القبول. أجب باختصار.</p>
+    <div class="f"><label for="iTitle">عنوان المبادرة</label><input type="text" id="iTitle" maxlength="100"><span class="err"></span></div>
+    <div class="f"><label for="iNeed">ما الحاجة أو المشكلة التي تعالجها؟ ومن المستفيد؟</label><textarea id="iNeed" data-max="100"></textarea><span class="cnt"></span><span class="err"></span></div>
+    <div class="f"><label for="iImpact">ما الأثر الذي تتوقعه؟ وما حدود ما ستنفذه خلال العام؟</label><textarea id="iImpact" data-max="100"></textarea><span class="cnt"></span><span class="err"></span></div>
+    <div class="f"><label for="iPlan">ما الخطوات الرئيسة والموارد اللازمة؟ وما أول خطوة ستبدأ بها؟</label><textarea id="iPlan" data-max="100"></textarea><span class="cnt"></span><span class="err"></span></div>
+    <div class="f"><span class="lab">نوع المبادرة</span>
+     <div class="radios"><label><input type="radio" name="iType" value="فردية" checked> فردية</label><label><input type="radio" name="iType" value="مشتركة"> مشتركة مع طالب أو طالبين</label></div></div>
+    <div class="f" id="partnersBox" style="display:none"><label for="iPartners">اذكر أسماء الشركاء وأدوارهم</label><input type="text" id="iPartners" maxlength="200"></div>
+   </fieldset>
+
+   <fieldset>
+    <legend>٥. الإقرار</legend>
+    <label class="chk"><input type="checkbox" id="consent"><span>أقر بصحة البيانات والشواهد المقدمة في هذا الطلب، وباستعدادي للالتزام بمدة البرنامج (عام دراسي) ومتطلباته. وأوافق على اطلاع لجان البرنامج على بياناتي لغرض المفاضلة فقط، ولا تُستخدم لغير ذلك. تُحفظ في حساب الجامعة وتُحذف بعد انتهاء عملية القبول وفق نظام الجامعة.</span></label>
+    <span class="err" id="c-err"></span>
+   </fieldset>
+
+   <button class="submit" type="submit" id="send">أرسل الطلب</button>
+   <div class="formmsg" id="fmsg" role="alert"></div>
+  </form>
+
+  <div class="done" id="done" role="status" style="background:#fff;color:var(--ink);border-radius:12px">
+   <svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--primary)"/><path class="ck" d="M6.5 12.5l4 4 7-8.5" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <h3>تم استلام طلبك</h3>
+   <div>رقم طلبك</div><div class="ref" id="refNo">ELT-0000</div>
+   <p>أرسلنا رسالة تأكيد إلى بريدك الجامعي. احتفظ برقم الطلب. سسيتم إشعار المتأهلين بموعد المقابلة عبر البريد الجامعي.</p>
+   <p id="demoNote" style="display:none;font-size:14px;color:var(--warn)">وضع التجربة: لم يُرسل شيء فعليا لأن رابط التطبيق لم يُضبط بعد.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>جامعة الملك عبدالعزيز - كلية الحاسبات وتقنية المعلومات - برنامج النخبة ٢٠٢٦/٢٠٢٧</footer>
+
+<script>
+/* ========================= الإعدادات (عدّل هنا فقط) ========================= */
+const CONFIG = {
+  WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbyBZ0Kjhpyk9d_7JaF9itkxGMu9kV4AdEQJCep8oUgFzc_JLFXqFvNWnLIaiY4wqPvKwQ/exec',                              // الصق هنا رابط تطبيق الويب من Apps Script (ينتهي بـ /exec)
+  DEADLINE_TEXT: 'السبت ١٩ ديسمبر ٢٠٢٦',    // آخر موعد للتقديم
+  CONTACTS: [ ['د. سعاد العريفي','salarifi@kau.edu.sa'], ['د. عبدالله المالكي','asalmalki@kau.edu.sa'] ]                // قناة الاستفسار
+};
+/* ============================================================================ */
+
+document.documentElement.classList.add('js');
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/\d/g, d => AR[d]);
+const toEn = s => String(s).replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+$$('[data-cfg=deadline]').forEach(e => e.textContent = CONFIG.DEADLINE_TEXT);
+(function(){ const b = $('#contactBox'); b.append('للاستفسار:'); const h = document.createElement('div'); h.style.cssText = 'margin-top:6px;font-weight:600'; h.textContent = 'إدارة البرنامج:'; b.appendChild(h);
+  CONFIG.CONTACTS.forEach(c => { const d = document.createElement('div'); d.style.marginTop = '4px'; d.append(c[0] + ': '); const a = document.createElement('a'); a.href = 'mailto:' + c[1]; a.textContent = c[1]; a.style.cssText = 'color:var(--tint);direction:ltr;unicode-bidi:isolate'; d.appendChild(a); b.appendChild(d); }); })();
+
+/* ظهور تدريجي + عدّاد */
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = $$('.rv');
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(e => e.classList.add('in')); return; }
+  els.forEach((e,i) => e.style.transitionDelay = (i % 5) * 90 + 'ms');
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.15});
+  els.forEach(e => io.observe(e));
+  const sn = $('#seatN'), co = new IntersectionObserver(es => { if (es[0].isIntersecting) { co.disconnect(); const t0 = performance.now(); (function step(t){ const p = Math.min(1,(t-t0)/1400); sn.textContent = toAr(Math.round(20*(1-Math.pow(1-p,3)))); if (p<1) requestAnimationFrame(step); })(t0); } }, {threshold:.6});
+  co.observe(sn);
+})();
+
+/* مؤشر الحضور */
+(function(){
+  const r = $('#att'), f = $('#attFill'), n = $('#attN'), m = $('#attMsg');
+  function upd(){
+    const v = +r.value, p = Math.round(v/16*100), ok = p >= 75;
+    f.style.width = p + '%'; f.textContent = toAr(p) + '٪'; f.style.background = ok ? 'var(--primary)' : 'var(--warn)';
+    n.textContent = toAr(v); m.textContent = ok ? 'تستوفي شرط الحضور.' : 'أقل من الحد الأدنى، أضف لقاءات.'; m.style.color = ok ? 'var(--primary)' : 'var(--warn)';
+  }
+  r.addEventListener('input', upd); upd();
+})();
+
+/* فحص الشروط */
+(function(){
+  const qs = ['أنا مقيد في كلية الحاسبات وتقنية المعلومات','معدلي التراكمي ٤ من ٥ أو أعلى','أنهيت السنة الأولى في تخصصي، وبقي لي فصلان دراسيان أو أكثر قبل التخرج','لدي تجربة حقيقية موثقة تظهر قيادتي أو مبادرتي أو موهبتي (لا تكفي شهادات الحضور)','أستطيع الالتزام بلقاء شهري ولقاء جماعي كل أسبوعين طوال العام'];
+  const a = {}, box = $('#qs'), res = $('#res'), t = $('#resT');
+  qs.forEach((q,i) => { const d = document.createElement('div'); d.className = 'q'; d.innerHTML = '<span></span><div class="yn"><button type="button">نعم</button><button type="button">لا</button></div>'; d.firstChild.textContent = q; const [y,n] = $$('button', d);
+    y.onclick = () => { a[i] = true; draw(); }; n.onclick = () => { a[i] = false; draw(); }; d._b = [y,n]; box.appendChild(d); });
+  function draw(){
+    $$('.q', box).forEach((d,i) => { d._b[0].className = a[i] === true ? 'on' : ''; d._b[1].className = a[i] === false ? 'off' : ''; });
+    const cnt = Object.keys(a).length, fails = Object.values(a).filter(v => v === false).length;
+    res.className = 'res'; t.textContent = 'أجب عن الأسئلة الخمسة لتعرف.';
+    if (fails) { res.classList.add('no'); t.textContent = 'هناك شرط لم يتحقق بعد. راجع الشروط أدناه، فقد تنطبق عليك في دورة قادمة.'; }
+    else if (cnt === 5) { res.classList.add('ok'); t.textContent = 'شروط التقديم الأولية تنطبق عليك. جهّز ملف إنجازاتك وفكرة مبادرتك.'; $('.ck', res).style.animation = 'none'; void res.offsetWidth; $('.ck', res).style.animation = ''; }
+  }
+})();
+
+/* ===== النموذج ===== */
+const achs = $('#achs');
+for (let i = 1; i <= 3; i++) {
+  const d = document.createElement('div'); d.className = 'ach';
+  d.innerHTML = `<h4>الإنجاز ${toAr(i)} <span class="tag">${i === 1 ? '(إلزامي)' : '(اختياري)'}</span></h4>
+   <div class="f"><label for="a${i}t">النشاط أو الإنجاز وتاريخه</label><input type="text" id="a${i}t" maxlength="150"><span class="err"></span></div>
+   <div class="f"><label for="a${i}r">دورك ومسؤوليتك فيه</label><textarea id="a${i}r" data-max="60" style="min-height:80px"></textarea><span class="cnt"></span><span class="err"></span></div>
+   <div class="f"><label for="a${i}o">ما حققته أو تعلمته منه</label><textarea id="a${i}o" data-max="60" style="min-height:80px"></textarea><span class="cnt"></span><span class="err"></span></div>
+   <div class="f"><label for="a${i}l">رابط الشاهد <span class="opt">(اختياري، رابط Google Drive)</span></label><input class="ltr" type="text" id="a${i}l" inputmode="url" placeholder="https://drive.google.com/..." maxlength="300"><span class="err"></span></div>`;
+  achs.appendChild(d);
+}
+const words = s => (s.trim().match(/\S+/g) || []).length;
+$$('textarea[data-max]').forEach(t => { const c = t.parentElement.querySelector('.cnt'), mx = +t.dataset.max; const u = () => { const w = words(t.value); c.textContent = toAr(w) + ' / ' + toAr(mx) + ' كلمة'; c.classList.toggle('over', w > mx); }; t.addEventListener('input', u); u(); });
+$$('input[name=iType]').forEach(r => r.addEventListener('change', () => { $('#partnersBox').style.display = $('input[name=iType]:checked').value === 'مشتركة' ? 'flex' : 'none'; }));
+
+function setErr(el, msg){ const f = el.closest('.f'); if (!f) return; f.classList.toggle('bad', !!msg); const e = $('.err', f); if (e) e.textContent = msg || ''; }
+function validate(){
+  const bad = []; const v = id => $('#'+id).value.trim();
+  const need = (id, ok, msg) => { const el = $('#'+id); setErr(el, ok ? '' : msg); if (!ok) bad.push(el); };
+  need('fullName', v('fullName').split(/\s+/).filter(Boolean).length >= 3 && /[؀-ۿ]/.test(v('fullName')), 'اكتب اسمك الثلاثي بالعربية');
+  need('universityId', /^\d{6,10}$/.test(toEn(v('universityId'))), 'الرقم الجامعي أرقام فقط (٦ إلى ١٠ خانات)');
+  { const g = $('input[name=gender]:checked'), f = $('input[name=gender]').closest('.f'); f.classList.toggle('bad', !g); $('.err', f).textContent = g ? '' : 'اختر الجنس'; if (!g) bad.push($('input[name=gender]')); }
+  need('major', ['نظم المعلومات','تقنية المعلومات','علوم الحاسبات','أمن المعلومات'].includes(v('major')), 'اختر تخصصك');
+  need('mobile', /^05\d{8}$/.test(toEn(v('mobile')).replace(/[\s-]/g,'')), 'رقم الجوال بصيغة 05xxxxxxxx');
+  need('email', /^[^\s@]+@[^\s@]*kau\.edu\.sa$/i.test(v('email')), 'اكتب بريدك الجامعي (ينتهي بـ kau.edu.sa)');
+  const g = parseFloat(toEn(v('gpa')));
+  need('gpa', g >= 4 && g <= 5, g < 4 ? 'الحد الأدنى للمعدل ٤ من ٥' : 'اكتب معدلك بين ٤ و٥');
+  const ee = ['e1','e2','e3'].every(i => $('#'+i).checked); $('#e-err').textContent = ee ? '' : 'أكّد الشروط الثلاثة'; if (!ee) bad.push($('#e1'));
+  need('a1t', v('a1t').length >= 3, 'اذكر إنجازا واحدا على الأقل');
+  need('a1r', v('a1r').length >= 3 && words($('#a1r').value) <= 60, 'اكتب دورك (حتى ٦٠ كلمة)');
+  need('a1o', v('a1o').length >= 3 && words($('#a1o').value) <= 60, 'اكتب ما حققته (حتى ٦٠ كلمة)');
+  for (let i = 1; i <= 3; i++) { const l = v('a'+i+'l'); need('a'+i+'l', !l || /^https?:\/\//i.test(l), 'الرابط يبدأ بـ https://'); if (i > 1) { const any = v('a'+i+'t') || v('a'+i+'r') || v('a'+i+'o'); if (any) { need('a'+i+'t', v('a'+i+'t').length >= 3, 'أكمل بيانات الإنجاز أو اتركه فارغا'); need('a'+i+'r', words($('#a'+i+'r').value) <= 60, 'حتى ٦٠ كلمة'); need('a'+i+'o', words($('#a'+i+'o').value) <= 60, 'حتى ٦٠ كلمة'); } } }
+  need('iTitle', v('iTitle').length >= 3, 'اكتب عنوان المبادرة');
+  ['iNeed','iImpact','iPlan'].forEach(id => need(id, v(id).length >= 10 && words($('#'+id).value) <= 100, 'أجب باختصار (حتى ١٠٠ كلمة)'));
+  const c = $('#consent').checked; $('#c-err').textContent = c ? '' : 'يلزم الإقرار للمتابعة'; if (!c) bad.push($('#consent'));
+  return bad;
+}
+function payload(){
+  const v = id => $('#'+id).value.trim();
+  const ach = [1,2,3].map(i => ({ title: v('a'+i+'t'), role: v('a'+i+'r'), result: v('a'+i+'o'), link: v('a'+i+'l') })).filter(a => a.title || a.role || a.result);
+  return { fullName: v('fullName'), universityId: toEn(v('universityId')), gender: $('input[name=gender]:checked').value, mobile: toEn(v('mobile')).replace(/[\s-]/g,''), email: v('email').toLowerCase(), major: v('major'), gpa: parseFloat(toEn(v('gpa'))),
+    eligibility: true, achievements: ach, initiative: { title: v('iTitle'), need: v('iNeed'), impact: v('iImpact'), plan: v('iPlan'), type: $('input[name=iType]:checked').value, partners: v('iPartners') },
+    consent: true, website: $('input[name=website]').value, clientTime: new Date().toISOString() };
+}
+const fmsg = $('#fmsg'), sendBtn = $('#send');
+function showMsg(t){ fmsg.textContent = t; fmsg.className = 'formmsg show bad'; }
+function finish(ref, demo){ $('#applyLead').textContent = 'خطوتك الأولى اكتملت.. سيتم دراسة ملفك.'; $('#form').style.display = 'none'; $('#refNo').textContent = ref; $('#demoNote').style.display = demo ? 'block' : 'none'; const d = $('#done'); d.classList.add('show'); d.scrollIntoView({behavior:'smooth', block:'center'}); }
+$('#form').addEventListener('submit', async ev => {
+  ev.preventDefault(); fmsg.className = 'formmsg';
+  const bad = validate();
+  if (bad.length) { showMsg('راجع الحقول المظللة ثم أعد الإرسال.'); bad[0].focus({preventScroll:true}); bad[0].scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  const data = payload();
+  if (!CONFIG.WEB_APP_URL) { console.log('وضع التجربة، البيانات:', data); finish('ELT-TEST', true); return; }
+  sendBtn.disabled = true; sendBtn.textContent = 'جارٍ الإرسال...';
+  try {
+    const r = await fetch(CONFIG.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
+    const j = await r.json();
+    if (j.ok) finish(j.ref, false);
+    else { showMsg(j.message || 'تعذر إرسال الطلب. حاول مرة أخرى.'); sendBtn.disabled = false; sendBtn.textContent = 'أرسل الطلب'; }
+  } catch (e) {
+    showMsg('تعذر تأكيد الاستلام. افحص بريدك الجامعي: إن وصلتك رسالة تأكيد فطلبك مسجل ولا تعد الإرسال، وإلا حاول مرة أخرى.');
+    sendBtn.disabled = false; sendBtn.textContent = 'أرسل الطلب';
+  }
+});
+</script>
+</body>
+</html>
