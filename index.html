@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامج النخبة | لصناعة القادة أصحاب الأثر</title>
 <meta name="description" content="برنامج النخبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز: مرشد شخصي وخطة نمو ومبادرة بأثر. قبول نوعي مشروط، ١٠ طلاب و١٠ طالبات سنويا.">
@@ -159,7 +161,7 @@ footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
   <div class="kick">كلية الحاسبات وتقنية المعلومات · جامعة الملك عبدالعزيز · التقديم للعام ٢٠٢٦/٢٠٢٧</div>
   <p class="prog">برنامج النخبة<small>لصناعة القادة أصحاب الأثر</small></p>
   <h1>متعوّد البرامج تعطيك خطة جاهزة؟ <span class="hl">هنا تصنع خطتك أنت</span></h1>
-  <p class="sub">مرشد شخصي، وخطة نمو مبنية عليك، ومبادرة تتركها أثرا بعد أن تتخرج.</p>
+  <p class="sub">مرشد شخصي، وخطة نمو مبنية عليك، ومبادرة لتكون لك أثرا مستداما يمتد لما بعد تخرجك.</p>
   <div class="btns">
    <a class="btn pri" href="#journey">كيف يسير البرنامج؟</a>
    <a class="btn ghost" href="#check">هل تنطبق علي الشروط؟</a>
@@ -172,7 +174,7 @@ footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
 <!-- ===== المسار ===== -->
 <section class="wrap" id="journey">
  <h2>كيف يسير البرنامج بعد القبول</h2>
- <p class="lead">يبدأ بالقياس وينتهي به: تعرف أين أنت، ثم تتقدم، ثم تقيس تقدمك وتطورك.</p>
+ <p class="lead">يبدأ بالقياس وينتهي به: تعرف أين أنت، ثم تتقدم، ثم تقيس تطورك.</p>
  <div class="stages">
   <div class="stage first rv"><div class="n">١</div><h3>يقيس</h3><p>تقييم ذاتي عبر إجراء اختبارات ومقاييس عالمية تمكنك من معرفة ذاتك.</p></div>
   <div class="stage rv"><div class="n">٢</div><h3>يساعد</h3><p>مرشد شخصي تلتقيه شهريا، وخطة نمو مخصصة لك.</p></div>
@@ -250,7 +252,7 @@ footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
     <p class="hint">نطلب أقل ما يلزم فقط. باقي بياناتك الأكاديمية تتحقق منها اللجنة من نظام الجامعة للمتأهلين.</p>
     <div class="grid">
      <div class="f"><label for="fullName">الاسم الثلاثي بالعربية</label><input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="80"><span class="err"></span></div>
-     <div class="f"><label for="universityId">الرقم الجامعي</label><input class="ltr" type="text" id="universityId" name="universityId" inputmode="numeric" maxlength="10"><span class="err"></span></div>
+     <div class="f"><label for="universityId">الرقم الجامعي</label><input class="ltr" type="text" id="universityId" name="universityId" inputmode="numeric" maxlength="7"><span class="err"></span></div>
      <div class="f"><span class="lab">الجنس</span><div class="radios"><label><input type="radio" name="gender" value="ذكر"> ذكر</label><label><input type="radio" name="gender" value="أنثى"> أنثى</label></div><span class="err"></span></div>
      <div class="f"><label for="mobile">رقم الجوال</label><input class="ltr" type="tel" id="mobile" name="mobile" inputmode="tel" placeholder="05xxxxxxxx" maxlength="14" autocomplete="tel"><span class="err"></span></div>
      <div class="f"><label for="email">البريد الجامعي</label><input class="ltr" type="email" id="email" name="email" placeholder="name@stu.kau.edu.sa" autocomplete="email"><span class="err"></span></div>
@@ -296,6 +298,8 @@ footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
    <div class="formmsg" id="fmsg" role="alert"></div>
   </form>
 
+  <div class="done" id="closed" style="background:#fff;color:var(--ink);border-radius:12px"><h3>انتهت فترة التقديم</h3><p>شكرا لاهتمامك ببرنامج النخبة. لم يعد النموذج يستقبل طلبات جديدة.</p></div>
+
   <div class="done" id="done" role="status" style="background:#fff;color:var(--ink);border-radius:12px">
    <svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--primary)"/><path class="ck" d="M6.5 12.5l4 4 7-8.5" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
    <h3>تم استلام طلبك</h3>
@@ -312,14 +316,17 @@ footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:15px}
 /* ========================= الإعدادات (عدّل هنا فقط) ========================= */
 const CONFIG = {
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbyBZ0Kjhpyk9d_7JaF9itkxGMu9kV4AdEQJCep8oUgFzc_JLFXqFvNWnLIaiY4wqPvKwQ/exec',                              // الصق هنا رابط تطبيق الويب من Apps Script (ينتهي بـ /exec)
-  DEADLINE_TEXT: 'السبت ١٩ ديسمبر ٢٠٢٦',    // آخر موعد للتقديم
+  DEADLINE_TEXT: 'السبت ١٩ ديسمبر ٢٠٢٦، الساعة ١١:٥٩:٥٩ مساء',
+  CLOSE_AT: '2026-12-19T23:59:59+03:00',        // وقت إغلاق النموذج (بتوقيت جدة)، اتركه فارغا لعدم الإغلاق    // آخر موعد للتقديم
   CONTACTS: [ ['د. سعاد العريفي','salarifi@kau.edu.sa'], ['د. عبدالله المالكي','asalmalki@kau.edu.sa'] ]                // قناة الاستفسار
 };
 /* ============================================================================ */
 
 document.documentElement.classList.add('js');
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const PAGE_T0 = Date.now();
 const AR = '٠١٢٣٤٥٦٧٨٩';
+if (window.top !== window.self) { try { window.top.location = window.self.location; } catch (e) { document.body.innerHTML = ''; } }
 const toAr = n => String(n).replace(/\d/g, d => AR[d]);
 const toEn = s => String(s).replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 
@@ -385,11 +392,11 @@ function validate(){
   const bad = []; const v = id => $('#'+id).value.trim();
   const need = (id, ok, msg) => { const el = $('#'+id); setErr(el, ok ? '' : msg); if (!ok) bad.push(el); };
   need('fullName', v('fullName').split(/\s+/).filter(Boolean).length >= 3 && /[؀-ۿ]/.test(v('fullName')), 'اكتب اسمك الثلاثي بالعربية');
-  need('universityId', /^\d{6,10}$/.test(toEn(v('universityId'))), 'الرقم الجامعي أرقام فقط (٦ إلى ١٠ خانات)');
+  need('universityId', /^\d{7}$/.test(toEn(v('universityId'))), 'الرقم الجامعي يتكون من ٧ أرقام بالضبط');
   { const g = $('input[name=gender]:checked'), f = $('input[name=gender]').closest('.f'); f.classList.toggle('bad', !g); $('.err', f).textContent = g ? '' : 'اختر الجنس'; if (!g) bad.push($('input[name=gender]')); }
   need('major', ['نظم المعلومات','تقنية المعلومات','علوم الحاسبات','أمن المعلومات'].includes(v('major')), 'اختر تخصصك');
   need('mobile', /^05\d{8}$/.test(toEn(v('mobile')).replace(/[\s-]/g,'')), 'رقم الجوال بصيغة 05xxxxxxxx');
-  need('email', /^[^\s@]+@[^\s@]*kau\.edu\.sa$/i.test(v('email')), 'اكتب بريدك الجامعي (ينتهي بـ kau.edu.sa)');
+  need('email', /^[A-Za-z0-9._%+\-]+@stu\.kau\.edu\.sa$/i.test(v('email')), 'اكتب بريدك الجامعي الطلابي بصيغة name@stu.kau.edu.sa');
   const g = parseFloat(toEn(v('gpa')));
   need('gpa', g >= 4 && g <= 5, g < 4 ? 'الحد الأدنى للمعدل ٤ من ٥' : 'اكتب معدلك بين ٤ و٥');
   const ee = ['e1','e2','e3'].every(i => $('#'+i).checked); $('#e-err').textContent = ee ? '' : 'أكّد الشروط الثلاثة'; if (!ee) bad.push($('#e1'));
@@ -407,8 +414,10 @@ function payload(){
   const ach = [1,2,3].map(i => ({ title: v('a'+i+'t'), role: v('a'+i+'r'), result: v('a'+i+'o'), link: v('a'+i+'l') })).filter(a => a.title || a.role || a.result);
   return { fullName: v('fullName'), universityId: toEn(v('universityId')), gender: $('input[name=gender]:checked').value, mobile: toEn(v('mobile')).replace(/[\s-]/g,''), email: v('email').toLowerCase(), major: v('major'), gpa: parseFloat(toEn(v('gpa'))),
     eligibility: true, achievements: ach, initiative: { title: v('iTitle'), need: v('iNeed'), impact: v('iImpact'), plan: v('iPlan'), type: $('input[name=iType]:checked').value, partners: v('iPartners') },
-    consent: true, website: $('input[name=website]').value, clientTime: new Date().toISOString() };
+    consent: true, elapsed: Date.now() - PAGE_T0, website: $('input[name=website]').value, clientTime: new Date().toISOString() };
 }
+function showClosed(){ $('#form').style.display = 'none'; $('#closed').classList.add('show'); $('#applyLead').textContent = 'انتهت فترة التقديم.'; }
+(function(){ if (CONFIG.CLOSE_AT && Date.now() > Date.parse(CONFIG.CLOSE_AT)) showClosed(); else if (CONFIG.CLOSE_AT) { const ms = Date.parse(CONFIG.CLOSE_AT) - Date.now(); if (ms < 2147483000) setTimeout(() => { if (!$('#done').classList.contains('show')) showClosed(); }, ms + 500); } })();
 const fmsg = $('#fmsg'), sendBtn = $('#send');
 function showMsg(t){ fmsg.textContent = t; fmsg.className = 'formmsg show bad'; }
 function finish(ref, demo){ $('#applyLead').textContent = 'خطوتك الأولى اكتملت.. سيتم دراسة ملفك.'; $('#form').style.display = 'none'; $('#refNo').textContent = ref; $('#demoNote').style.display = demo ? 'block' : 'none'; const d = $('#done'); d.classList.add('show'); d.scrollIntoView({behavior:'smooth', block:'center'}); }
@@ -423,6 +432,7 @@ $('#form').addEventListener('submit', async ev => {
     const r = await fetch(CONFIG.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
     const j = await r.json();
     if (j.ok) finish(j.ref, false);
+    else if (j.closed) showClosed();
     else { showMsg(j.message || 'تعذر إرسال الطلب. حاول مرة أخرى.'); sendBtn.disabled = false; sendBtn.textContent = 'أرسل الطلب'; }
   } catch (e) {
     showMsg('تعذر تأكيد الاستلام. افحص بريدك الجامعي: إن وصلتك رسالة تأكيد فطلبك مسجل ولا تعد الإرسال، وإلا حاول مرة أخرى.');
